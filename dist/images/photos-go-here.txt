@@ -1,0 +1,11 @@
+Put your personal photos in this folder, then point to them from
+src/data/content.js (the `image` fields and the third value of each month
+in the `memories` list), for example '/images/january.jpg'.
+
+Suggested names:
+
+- january.jpg … december.jpg — one photo per month in the memory book
+- collage-1.jpg … collage-4.jpg — the photo collage
+
+If you don't add photos, cute designed placeholders are shown instead, so
+the site always works.

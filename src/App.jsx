@@ -13,17 +13,19 @@ import MusicPlayer from './components/MusicPlayer.jsx';
 const ambientStars = Array.from({ length: 26 }, (_, i) => ({
   left: `${(i * 43 + 11) % 100}%`,
   top: `${(i * 67 + 3) % 100}%`,
-  size: 8 + (i % 4) * 4,
+  char: ['✿', '❀', '✿', '♡', '❁', '✿', '★'][i % 7],
+  size: 14 + (i % 4) * 8,
   delay: (i % 7) * 0.8
 }));
 
 export default function App() {
   return (
     <main className="app-shell">
+      <MusicPlayer />
       <div className="ambient" aria-hidden="true">
         {ambientStars.map((s, i) => (
           <span key={i} className="twinkle" style={{ left: s.left, top: s.top, fontSize: s.size, animationDelay: `${s.delay}s` }}>
-            ★
+            {s.char}
           </span>
         ))}
       </div>
@@ -37,7 +39,6 @@ export default function App() {
       <Promises />
       <SongSection />
       <FinalMessage />
-      <MusicPlayer />
     </main>
   );
 }

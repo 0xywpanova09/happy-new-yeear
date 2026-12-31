@@ -7,18 +7,48 @@
 // ============================================================
 
 // ------------------------------------------------
-// Dummy placeholder photos (free Pexels stock). Replace these
-// URLs (or point them at /images/your-photo.jpg) with your own.
+// Default placeholder photos (free Pexels stock).
+// You can now override EVERY photo from the .env file — see the
+// "APNI PHOTOS" section at the bottom of .env. Anything you set
+// there wins over the defaults below.
 // ------------------------------------------------
 const P = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&h=650&w=940`;
 
+const env = (name) => (import.meta.env[name] || '').trim();
+
 export const photos = {
-  heroLeft: P(33381891),   // puppy on grass
-  heroRight: P(15220376),  // sunset window
-  letter: P(29065939),     // pink flowers in vase
-  song: P(36681314),       // morning french press
-  tenThings: P(34244819)   // vintage floral room
+  heroLeft: env('VITE_PHOTO_HERO_LEFT') || P(33381891),   // puppy on grass
+  heroRight: env('VITE_PHOTO_HERO_RIGHT') || P(15220376), // sunset window
+  letter: env('VITE_PHOTO_LETTER') || P(29065939),        // pink flowers in vase
+  song: env('VITE_PHOTO_SONG') || P(36681314),            // morning french press
+  tenThings: env('VITE_PHOTO_TEN') || P(34244819)         // vintage floral room
 };
+
+// Month photos, each one comes from .env (VITE_PHOTO_JANUARY etc.)
+export const monthPhotos = [
+  env('VITE_PHOTO_JANUARY') || P(13179963),
+  env('VITE_PHOTO_FEBRUARY') || P(14898783),
+  env('VITE_PHOTO_MARCH') || P(32381801),
+  env('VITE_PHOTO_APRIL') || P(33046933),
+  env('VITE_PHOTO_MAY') || P(40835781),
+  env('VITE_PHOTO_JUNE') || P(15220376),
+  env('VITE_PHOTO_JULY') || P(12475794),
+  env('VITE_PHOTO_AUGUST') || P(10040278),
+  env('VITE_PHOTO_SEPTEMBER') || P(7836618),
+  env('VITE_PHOTO_OCTOBER') || P(20479724),
+  env('VITE_PHOTO_NOVEMBER') || P(10303329),
+  env('VITE_PHOTO_DECEMBER') || P(33851784)
+];
+
+// Collage photos, each one comes from .env (VITE_PHOTO_COLLAGE_1 etc.)
+const collageTilts = [-6, 4, -3, 7];
+const collageCaptions = ['a favourite day', 'just us', 'one more', 'little moments'];
+export const collagePhotos = [
+  env('VITE_PHOTO_COLLAGE_1') || P(6246667),
+  env('VITE_PHOTO_COLLAGE_2') || P(19202249),
+  env('VITE_PHOTO_COLLAGE_3') || P(36568964),
+  env('VITE_PHOTO_COLLAGE_4') || P(30282302)
+].map((image, i) => ({ image, caption: collageCaptions[i], tilt: collageTilts[i] }));
 
 export const site = {
   year: '2027',
@@ -38,7 +68,7 @@ export const site = {
   musicUrl: 'https://www.youtube.com/watch?v=2Vv-BfVoq4g',
   musicNote: 'Perfect by Ed Sheeran',
   songCaption: 'A song to make this little scrapbook feel complete.',
-  songUrl: 'https://www.youtube.com/watch?v=2Vv-BfVoq4g',
+  songUrl: 'https://www.youtube.com/watch?v=2Vv-BfVoq4g&list=RD2Vv-BfVoq4g&start_radio=1',
   collageMessage:
     'More memories, more laughter, and more little moments together.',
   promisesTitle: 'Our little promises for 2027',
@@ -103,29 +133,19 @@ export const apologyLetter = {
 };
 
 // January → December memories. Keep texts short and sweet.
-// Each entry is [month, memory text, optional photo path].
-// Drop photo files into public/images/ and set the third value,
-// e.g. ['January', '…', '/images/january.jpg']. No photo? Leave it ''
-// and a pretty designed placeholder is shown instead.
+// Each entry is [month, memory text]. The photo for each month now
+// comes from the .env file (VITE_PHOTO_JANUARY … VITE_PHOTO_DECEMBER).
 export const memories = [
-  ['January', 'We entered the year with no idea how many little memories we would make.', P(13179963)],
-  ['February', 'Small surprises, silly smiles and conversations made the days special.', P(14898783)],
-  ['March', 'We made our own little world, full of inside jokes and late-night talks.', P(32381801)],
-  ['April', 'Even on difficult days, we found our way back to understanding.', P(33046933)],
-  ['May', 'More photographs, more silly arguments and more reasons to smile.', P(40835781)],
-  ['June', 'Ordinary days felt extraordinary just because we shared them.', P(15220376)],
-  ['July', 'A month of little moments that deserve a place in our scrapbook.', P(12475794)],
-  ['August', 'Some memories are simple, but they stay with us for a long time.', P(10040278)],
-  ['September', 'Somewhere along the way, you became a comfort person.', P(7836618)],
-  ['October', 'Your voice, your smile and your random texts became favourite things.', P(20479724)],
-  ['November', 'We looked back at how far we had come and all we had learned.', P(10303329)],
-  ['December', 'Twelve months, countless memories, and another chapter to treasure.', P(33851784)]
-];
-
-// Months shown in the photo collage. Replace the images with real photos.
-export const collagePhotos = [
-  { image: P(6246667), caption: 'a favourite day', tilt: -6 },
-  { image: P(19202249), caption: 'just us', tilt: 4 },
-  { image: P(36568964), caption: 'one more', tilt: -3 },
-  { image: P(30282302), caption: 'little moments', tilt: 7 }
-];
+  ['January', 'We entered the year with no idea how many little memories we would make.'],
+  ['February', 'Small surprises, silly smiles and conversations made the days special.'],
+  ['March', 'We made our own little world, full of inside jokes and late-night talks.'],
+  ['April', 'Even on difficult days, we found our way back to understanding.'],
+  ['May', 'More photographs, more silly arguments and more reasons to smile.'],
+  ['June', 'Ordinary days felt extraordinary just because we shared them.'],
+  ['July', 'A month of little moments that deserve a place in our scrapbook.'],
+  ['August', 'Some memories are simple, but they stay with us for a long time.'],
+  ['September', 'Somewhere along the way, you became a comfort person.'],
+  ['October', 'Your voice, your smile and your random texts became favourite things.'],
+  ['November', 'We looked back at how far we had come and all we had learned.'],
+  ['December', 'Twelve months, countless memories, and another chapter to treasure.']
+].map(([month, text], i) => [month, text, monthPhotos[i]]);
